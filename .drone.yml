@@ -9,7 +9,7 @@ pool:
 
 steps:
   - name: lint
-    image: golang:1.22
+    image: golang:1.26.10-bookworm@sha256:632dff7351799a5a9954a48dc06670ade72ee44e8c351cdc0e5a57af2fea21af
     pull: always
     commands:
       - go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
@@ -19,7 +19,7 @@ steps:
       - name: gopath
         path: "/go"
   - name: test
-    image: golang:1.21
+    image: golang:1.26.10-bookworm@sha256:632dff7351799a5a9954a48dc06670ade72ee44e8c351cdc0e5a57af2fea21af
     commands:
       - go test -cover ./...
     volumes:
@@ -46,7 +46,7 @@ pool:
 
 steps:
   - name: environment
-    image: golang:1.21
+    image: golang:1.26.10-bookworm@sha256:632dff7351799a5a9954a48dc06670ade72ee44e8c351cdc0e5a57af2fea21af
     pull: always
     environment:
       CGO_ENABLED: "0"
@@ -54,7 +54,7 @@ steps:
       - go version
       - go env
   - name: build
-    image: golang:1.21
+    image: golang:1.26.10-bookworm@sha256:632dff7351799a5a9954a48dc06670ade72ee44e8c351cdc0e5a57af2fea21af
     environment:
       CGO_ENABLED: "0"
     commands:
@@ -90,7 +90,7 @@ pool:
 
 steps:
   - name: environment
-    image: golang:1.21
+    image: golang:1.26.10-bookworm@sha256:632dff7351799a5a9954a48dc06670ade72ee44e8c351cdc0e5a57af2fea21af
     pull: always
     environment:
       CGO_ENABLED: "0"
@@ -98,7 +98,7 @@ steps:
       - go version
       - go env
   - name: build
-    image: golang:1.21
+    image: golang:1.26.10-bookworm@sha256:632dff7351799a5a9954a48dc06670ade72ee44e8c351cdc0e5a57af2fea21af
     environment:
       CGO_ENABLED: "0"
     commands:
@@ -134,18 +134,20 @@ pool:
 
 steps:
   - name: environment
-    image: golang:1.21
+    image: golang:1.21-windowsservercore-1809@sha256:8cf78f5fa41dd8159a418f13eef104eb5872576749a1c7013669d9375f3b79ae
     pull: always
     environment:
       CGO_ENABLED: "0"
     commands:
+      - . ./scripts/setup-go-windows.ps1
       - go version
       - go env
   - name: build
-    image: golang:1.21
+    image: golang:1.21-windowsservercore-1809@sha256:8cf78f5fa41dd8159a418f13eef104eb5872576749a1c7013669d9375f3b79ae
     environment:
       CGO_ENABLED: "0"
     commands:
+      - . ./scripts/setup-go-windows.ps1
       - go build -v -ldflags "-X main.version=" -a -tags netgo -o release/windows/amd64/drone-slack.exe .
   - name: docker
     image: plugins/docker
@@ -184,7 +186,7 @@ pool:
 
 steps:
   - name: environment
-    image: golang:1.21
+    image: golang:1.26.10-windowsservercore-ltsc2022@sha256:c3eadda68ea666345f08d09104362a03a255e7ae1ff42d1b3897f4dbd698e222
     pull: always
     environment:
       CGO_ENABLED: "0"
@@ -192,7 +194,7 @@ steps:
       - go version
       - go env
   - name: build
-    image: golang:1.21
+    image: golang:1.26.10-windowsservercore-ltsc2022@sha256:c3eadda68ea666345f08d09104362a03a255e7ae1ff42d1b3897f4dbd698e222
     environment:
       CGO_ENABLED: "0"
     commands:

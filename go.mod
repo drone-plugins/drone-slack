@@ -1,6 +1,6 @@
 module github.com/drone-plugins/drone-slack
 
-go 1.20
+go 1.26.10
 
 require (
 	github.com/drone/drone-template-lib v1.0.0
